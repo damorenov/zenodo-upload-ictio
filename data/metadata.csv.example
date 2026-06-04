@@ -1,0 +1,2 @@
+filename,observation_id,identifier,publication_date,species,common_name,locality,obs_date,description,family_name,given_names,org_name,affiliation,license_text,decimal_latitude,decimal_longitude,country,collection_code
+ejemplo.jpg,OBS-001,OBS-001,2024-06-15,Thunnus albacares,Yellowfin tuna,Gulf of California,2024-05-10,Observación de prueba.,García,Juan,,Instituto ICTIO,Texto adicional de licencia.,28.5,-112.1,Mexico,ICTIO
