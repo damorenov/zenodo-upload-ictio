@@ -367,19 +367,31 @@ def accept_community_request(request_id: str, record_id: int | str) -> None:
         raise
 
 
+def build_description(row: dict) -> str:
+    """HTML de descripción: solo párrafos con etiqueta si la columna tiene valor."""
+    parts: list[str] = []
+    for col, label in (
+        ("common_name", "Nombre común"),
+        ("species", "Especie"),
+        ("locality", "Cuenca"),
+        ("obs_date", "Fecha de observación"),
+    ):
+        value = row.get(col, "").strip()
+        if value:
+            parts.append(f"<p>{label}: {value}</p>")
+    extra = row.get("description", "").strip()
+    if extra:
+        parts.append(f"<p>{extra}</p>")
+    return "".join(parts)
+
+
 def build_metadata(row: dict, *, include_dwc: bool = True) -> dict:
     metadata: dict = {
         "title": f"Fotografía {row['observation_id']}",
         "upload_type": "image",
         "image_type": "photo",
         "publication_date": row["publication_date"],
-        "description": (
-            f"<p>Nombre común: {row.get('common_name', row.get('species', ''))}</p>"
-            f"<p>Especie: {row.get('species', '')}</p>"
-            f"<p>Cuenca: {row.get('locality', '')}</p>"
-            f"<p>Fecha de observación: {row.get('obs_date', '')}</p>"
-            f"<p>{row.get('description', '')}</p>"
-        ),
+        "description": build_description(row),
         "creators": [build_party(row)],
         "contributors": [build_contributor(row)],
         "imprint_publisher": PUBLISHER,
